@@ -1,17 +1,35 @@
-# Documentation
+# Overview
 
-- [API Cheat Sheet](../wiki/API-Cheat-Sheet)
-- [Tutorial](../wiki/Tutorial)
+- [Minimal Example](../wiki/Overview-Minimal-Example)
+- [Extended Tutorial](../wiki/Overview-Extended-Tutorial)
+
+## Configuration
+
+- [Feature Macros](../wiki/Configuration-Feature-Macros)
+- [Instance Configuration](../wiki/Configuration-Instance)
 
 ## Basic Features
 
-- [Transitions](../wiki/Transitions)
-- [State Data Access](../wiki/State-Data-Access)
+- [Context](../wiki/Basic-Context)
+- [Transitions](../wiki/Basic-Transitions)
+- [Instance Methods](../wiki/Basic-Instance-Methods)
+- [State Methods](../wiki/Basic-State-Methods)
+- [Controls](../wiki/Basic-Controls)
+- [Logging](../wiki/Basic-Logging)
 
 ## Advanced Features
 
-- [Plans](../wiki/Plans)
+- [State Access](../wiki/Advanced-State-Access)
+- [Manual Activation](../wiki/Advanced-Manual-Activation)
+- [Transition Payloads](../wiki/Advanced-Transition-Payloads)
+- [Plans](../wiki/Advanced-Plans)
+- [Serialization](../wiki/Advanced-Serialization)
+- [Transition History](../wiki/Advanced-Transition-History)
+
+## Typical Usage Scenarios
+
+- [FSMs as Class Members](../wiki/Usage-Class-Members)
 
 ## Planned Features
 
-## Typical Usage Scenarios
+- State data [serialization](../wiki/Advanced-Serialization)
