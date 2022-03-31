@@ -1,89 +1,39 @@
 # Controls
 
-1. `Control` is an argument passed into all [state methods](../wiki/Basic-State-Methods) to provide a point through which a state can interact with the FSM instance, e.g. initiating transitions to other states or regions.
+1. `Control` arguments are passed into all [state methods](../wiki/Basic-State-Methods) to provide a point through which a state can interact with the FSM instance, e.g. initiating transitions to other states or regions.
 
 1. There are three controls (`PlanControl`, `FullControl` and `GuardControl`), each of which has move allowed functionality than the previous one.
 
----
+## [State Methods](../wiki/Basic-State-Methods)
 
-## State Methods and their Controls
-
-1. `PlanControl`
-
-        void enter(PlanControl&);
-        void reenter(PlanControl&);
-        void exit(PlanControl&);
-
-1. `FullControl`
-
-        void update(FullControl&);
-        void react<TEvent>(const TEvent&, FullControl&);
-
-1. `GuardControl`
-
-        void entryGuard(GuardControl&);
-        void exitGuard(GuardControl&);
-
----
+| | | | |
+| - | - | - | - |
+| `void`<br>`void`<br>`void` | `State::enter`<br>`State::reenter`<br>`State::exit` | `(PlanControl&);`<br>`(PlanControl&);`<br>`(PlanControl&);` | On activation<br>On re-activation<br>On deactivation |
+| `void`<br>`void` | `State::update`<br>`State::react<TEvent>` | `(FullControl&);`<br>`(const TEvent&, FullControl&);` | Update active states<br>Let active state to react to event |
+| `void`<br>`void` | `State::entryGuard`<br>`State::exitGuard` | `(GuardControl&);`<br>`(GuardControl&);` | Entry guard<br>Exit guard |
 
 ## `PlanControl`
 
-1. Query ID for a state type:
-
-        static StateID stateId<TState>();
-
-1. Access [context](../wiki/Basic-Context):
-
-        Context& context();
-        const Context& context() const;
-
-1. Alternative access to [context](../wiki/Basic-Context):
-
-        Context& _();
-        const Context& _() const;
-
-1. Access const [plan](../wiki/Advanced-Plans):
-
-        CPlan plan() const;
-
-1. Access mutable [plan](../wiki/Advanced-Plans):
-
-        Plan plan();
-
-1. Access current transition request:
-
-        const Transition& request() const;
-
-1. Access the [last processed transition](../wiki/Advanced-Transition-History):
-
-        const Transition& previousTransitions() const;
+| | | | | |
+| - | - | - | - | - |
+| `static` | `StateID` | `PlanControl::stateId<TState>();` | | Query ID for a state type |
+| <br>`const` | `Context&`<br>`Context&` | `PlanControl::context();`<br>`PlanControl::context()` | <br>`const;` | Access [context](../wiki/Basic-Context) |
+| <br>`const` | `Context&`<br>`Context&` | `PlanControl::_();`<br>`PlanControl::_()` | <br>`const;` | Alternative access [context](../wiki/Basic-Context) |
+| | `CPlan`<br>`Plan` | `PlanControl::plan()`<br>`PlanControl::plan();` | `const;`<br><br> | Access `const` [plan](../wiki/Advanced-Plans)<br>Access mutable [plan](../wiki/Advanced-Plans) |
+| `const` | `Transition&` | `PlanControl::request()` | `const;` | Query current transition request |
+| `const` | `Transition&` | `PlanControl::previousTransitions()` | `const;` | Access the [last processed transition](../wiki/Advanced-Transition-History) |
 
 ## `FullControl` (includes everything from `PlanControl`)
 
-1. Initiate a transition:
-
-        void changeTo(const StateID);
-        void changeTo<TState>();
-
-1. Initiate a transition with a [payloads](../wiki/Advanced-Transition-Payloads):
-
-        void changeWith(const StateID, const Payload&);
-        void changeWith(const StateID, Payload&&);
-        void changeWith<TState>(const Payload&);
-        void changeWith<TState>(Payload&&);
-
-1. Succeed or fail a task in a [plan](../wiki/Advanced-Plans):
-
-        void succeed();
-        void fail();
+| | | |
+| - | - | - |
+| `void`<br>`void` | `FullControl::changeTo(const StateID);`<br>`FullControl::changeTo<TState>();` | Initiate a transition |
+| `void`<br>`void`<br>`void`<br>`void` | `FullControl::changeWith(const StateID, const Payload&);`<br>`FullControl::changeWith(const StateID, Payload&&);`<br>`FullControl::changeWith<TState>(const Payload&);`<br>`FullControl::changeWith<TState>(Payload&&);` | Initiate a transition with a [payload](../wiki/Advanced-Transition-Payloads) |
+| `void`<br>`void` | `FullControl::succeed();`<br>`FullControl::fail();` | Succeed or fail a [task](../wiki/Advanced-Plans) |
 
 ## `GuardControl` (includes everything from `FullControl`)
 
-1. Access current and pending transition:
-
-        const Transition& currentTransitions() const;
-        const Transition& pendingTransition() const;
-
-1. Cancel pending transition:
-
-        void cancelPendingTransition();
+| | | | |
+| - | - | - | - |
+| `const Transition&`<br>`const Transition&` | `FullControl::currentTransitions()`<br>`FullControl::pendingTransition()` | `const;`<br>`const;` | Query current transition<br>Query pending transition |
+| `void` | `FullControl::cancelPendingTransition();` | | Cancel pending transition |

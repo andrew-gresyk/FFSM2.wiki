@@ -4,45 +4,29 @@
 
 1. Serialization can be used for saving FSM to file or network replication.
 
----
-
 ## Tests
 
 - [test_serialization](../blob/master/test/test_serialization.cpp)
-
----
 
 ## [Feature Macros](../wiki/Configuration-Feature-Macros)
 
 1. Enable serialization support
 
-        #define FFSM2_ENABLE_SERIALIZATION
+    ```cpp
+    #define FFSM2_ENABLE_SERIALIZATION
+    #include <ffsm2/machine.hpp>
+    ```
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-1. Store FSM instance:
-
-        void save(SerialBuffer& buffer) const;
-
-1. Restore FSM instance:
-
-        void load(const SerialBuffer& buffer);
-
----
-
-## State Methods (TBD)
+| | | |
+| - | - | - |
+| `void` | `Instance::save(SerialBuffer& buffer) const;` | Store instance state |
+| `void` | `Instance::load(const SerialBuffer& buffer);` | Restore instance state |
 
 ## `SerialBuffer`
 
-1. `Data` type:
-
-    	using Data = uint8_t[N];
-
-1. Clear buffer:
-
-        void clear();
-
-1. `Data` access:
-
-        Data& data();
-        const Data& data() const;
+| | | | | |
+| - | - | - | - | - |
+| | `void` | `SerialBuffer::clear();` | | Clear buffer |
+| <br>`const` | `Data&`<br>`Data&` | `SerialBuffer::data();`<br>`SerialBuffer::data()` | <br>`const;` | Data access |

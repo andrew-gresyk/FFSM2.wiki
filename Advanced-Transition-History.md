@@ -14,16 +14,15 @@
 
 1. Enable transition history support:
 
-        #define FFSM2_ENABLE_TRANSITION_HISTORY
+    ```cpp
+    #define FFSM2_ENABLE_TRANSITION_HISTORY
+    #include <ffsm2/machine.hpp>
+    ```
 
 ---
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-1. Query last transition:
-
-        const Transition& previousTransition() const;
-
-1. Replay a transition, skips guards:
-
-        bool replayTransition(const StateID);
+| | | |
+| - | - | - |
+| ` const Transition&`<br>`bool` | `previousTransition() const;`<br>`replayTransition(const StateID);` | Access state data |

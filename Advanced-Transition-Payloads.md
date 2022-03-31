@@ -6,26 +6,25 @@
 
 1. Payload versions of transition methods accept either const or rvalue references.
 
----
-
 ## Tests
 
 - [test_transitions_payloads](../blob/master/test/test_transitions_payloads.cpp)
 - [test_plans_payloads](../blob/master/test/test_plans_payloads.cpp)
 
----
-
 ## [Instance Configuration](../wiki/Configuration-Instance)
 
 1. Set payload type:
 
-        using Config = ffsm2::Config::PayloadT<T>;
+    ```cpp
+    using Config = ffsm2::Config
+                        ::PayloadT<T>;
+
+    using M = ffsm2::MachineT<Config>;
+    ```
 
 ## Instance and `FullControl` / `GuardControl` methods
 
-1. Default transition:
-
-        void changeWith<TState>(const TPayload&)
-        void changeWith<TState>(TPayload&&)
-        void changeWith(StateID, const TPayload&)
-        void changeWith(StateID, TPayload&&)
+| | | |
+| - | - | - |
+| `void`<br>`void` | `Plan::changeWith(const StateID, const Payload&);`<br>`Plan::changeWith<TOrigin>(const Payload&);` | Default transition<br>with `const` [payload](../wiki/Advanced-Transition-Payloads) |
+| `void`<br>`void` | `Plan::changeWith(const StateID, Payload&&);`<br>`Plan::changeWith<TOrigin>(Payload&&);` | Default transition<br>with moved [payload](../wiki/Advanced-Transition-Payloads) |
