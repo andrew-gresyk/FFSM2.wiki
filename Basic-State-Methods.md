@@ -6,37 +6,16 @@
 
 1. Event reaction methods have to cover all event types.
 
----
-
 ## Tests
 
 - [test_contexts](../blob/master/test/test_contexts.cpp)
 
----
-
 ## State Methods
 
-1. Activation / deactivation, executed upon successful transition:
-
-        void enter(PlanControl&)
-        void reenter(PlanControl&)
-        void exit(PlanControl&)
-
-1. Update active states:
-
-        void update(FullControl&)
-
-1. Let active state to react to event:
-
-        template <typename TEvent>
-        void react(const TEvent&, FullControl&)
-
-1. Guards, invoked before a transition is actualized:
-
-        void entryGuard(GuardControl&)
-        void exitGuard(GuardControl&)
-
-1. [Plans](../wiki/Advanced-Plans) success / failure reactions for region;
-
-        void planSucceeded(FullControl&)
-        void planFailed(FullControl&)
+|Method|Description|
+|-|-|
+|`void State::enter(PlanControl&);`<br>`void State::reenter(PlanControl&);`<br>`void State::exit(PlanControl&);`|Activation,<br>reactivation,<br>deactivation (executed upon successful transition)|
+|`void State::update(FullControl&);`|Update active states|
+|`void State::react<TEvent>(const TEvent&, FullControl&);`|Let active state to react to event|
+|`void State::entryGuard(GuardControl&);`<br>`void State::exitGuard(GuardControl&);`|Guards, invoked before a transition is actualized|
+|`void State::planSucceeded(FullControl&);`<br>`void State::planFailed(FullControl&);`|[Plans](../wiki/Advanced-Plans) success / failure reactions for region|

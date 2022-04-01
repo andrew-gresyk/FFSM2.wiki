@@ -4,11 +4,9 @@
 
 - [wiki_minimal](../blob/master/test/wiki_minimal.cpp)
 
----
-
 ## Code
 
-```
+```cpp
 #include <assert.h>
 #include <ffsm2/machine.hpp>
 

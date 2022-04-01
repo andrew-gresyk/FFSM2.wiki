@@ -1,6 +1,6 @@
 # Plans
 
-1. Plans are sequences of transitions.
+1. Plans are sequences of [transitions](../wiki/Basic-Transitions).
 
 1. Plans are attached to regions.
 

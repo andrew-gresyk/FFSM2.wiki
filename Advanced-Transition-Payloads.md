@@ -1,6 +1,6 @@
 # Transition Payloads
 
-1. Transitions can have payloads.
+1. [Transitions](../wiki/Basic-Transitions) can have payloads.
 
 1. Only one payload type can be set for the entire FSM instance.
 

@@ -1,71 +1,18 @@
 # Instance Methods
 
-1. Access [context](../wiki/Basic-Context):
-
-        Context& context();
-        const Context& context() const;
-
-1. Set [context](../wiki/Basic-Context):
-
-        void setContext(const Context&);
-        void setContext(Context&& context);
-
-1. Query `StateID` for a state type:
-
-        StateID stateId<TState>();
-
-1. Access `TState` data:
-
-        TState& access<TState>();
-        const TState& access<TState>() const;
-
-1. Trigger recursive update cycle on active states, and execute any queueued transitions:
-
-        void update();
-
-1. Trigger recursive event reaction cycle on active states, and execute any queueued transitions:
-
-        void react(const TEvent&);
-
-1. Query currently active state's ID:
-
-        StateID activeStateId() const;
-
-1. Query if a state is active:
-
-        bool isActive<TState>() const;
-        bool isActive(const StateID) const;
-
-1. Enqueue a [transition](../wiki/Basic-Transitions) (won't be executed until the next `update()` or `react()`):
-
-        void changeTo<TState>();
-        void changeTo(const StateID);
-
-1. Enqueue a [transition with payloads](../wiki/Advanced-Transition-Payloads)
-
-        void changeWith<TState>(const TPayload&)
-        void changeWith<TState>(TPayload&&)
-        void changeWith(StateID, const TPayload&)
-        void changeWith(StateID, TPayload&&)
-
-1. [Serialization](../wiki/Advanced-Serialization):
-
-        void save(SerialBuffer& buffer) const;
-        void load(const SerialBuffer& buffer);
-
-1. [Replication](../wiki/Advanced-Replication):
-
-        const Transition& previousTransition() const;
-
-        void replayEnter(const StateID);
-        bool replayTransition(const StateID);
-
-1. [Logging](../wiki/Basic-Logging):
-
-        *Root(Context&, Logger* const);
-        void attachLogger(Logger* const);
-
-1. [Manual Activation](../wiki/Advanced-Manual-Activation):
-
-        void enter();
-        void exit();
+|Method|Description|
+|-|-|
+|`static StateID Root::stateId<TState>();`|Query `StateID` for a state type|
+|`Context& Root::context();`<br>`const Context& Root::context() const;`|Access [context](../wiki/Basic-Context)|
+|`void Root::setContext(const Context&);`<br>`void Root::setContext(Context&& context);`|Set [context](../wiki/Basic-Context)|
+|`void Root::enter();`<br>`void Root::exit();`|Optional [manual activation](../wiki/Advanced-Manual-Activation)<br>[and deactivation](../wiki/Advanced-Manual-Activation)|
+|`void Root::update();`|Trigger recursive update cycle on active states,<br>and execute any queueued [transitions](../wiki/Basic-Transitions)|
+|`void Root::react<TEvent>(const TEvent&);`|Trigger recursive event reaction cycle on active states,<br>and execute any queueued [transitions](../wiki/Basic-Transitions)|
+|`void Root::changeTo<TState>()`<br>`void Root::changeTo(const StateID);`|Enqueue [transition](../wiki/Basic-Transitions) (will be executed during<br>the next `update()` or `react()`)|
+|`void Root::changeWith<TState>(const TPayload&);`<br>`void Root::changeWith(StateID, const TPayload&);`|Enqueue [transition](../wiki/Basic-Transitions) with `const` [payload](../wiki/Advanced-Transition-Payloads)|
+|`void Root::changeWith<TState>(TPayload&&);`<br>`void Root::changeWith(StateID, TPayload&&);`|Enqueue [transition](../wiki/Basic-Transitions) with moved [payload](../wiki/Advanced-Transition-Payloads)|
+|`bool Root::isActive<TState>() const;`<br>`bool Root::isActive(const StateID) const;`|Query if state is active|
+|`TState& Root::access<TState>();`<br>`const TState& Root::access<TState>() const;`|Access `TState` data|
+|`void Root::save(SerialBuffer& buffer) const;`<br>`void Root::load(const SerialBuffer& buffer);`|[Serialization](../wiki/Advanced-Serialization)|
+|`const Transition& Root::previousTransition() const;`<br>`void Root::replayEnter(const StateID);`<br>`bool Root::replayTransition(const StateID);`|[Replication](../wiki/Advanced-Replication)|
+|`Root::Root(Context&, Logger* const);`<br>`void Root::attachLogger(Logger* const);`|[Logging](../wiki/Basic-Logging)|

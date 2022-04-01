@@ -2,11 +2,9 @@
 
 1. The main goal here is to avoid `#include <ffsm2/machine.hpp>` in the class header, thus reducing the build times.
 
----
-
 ## .hpp
 
-```
+```cpp
 class Actor {
 public:
 	using FsmHost = char[32]; // the size is hand-adjusted
@@ -25,7 +23,7 @@ private:
 
 ## .cpp
 
-```
+```cpp
 #include "actor.hpp"
 #include <ffsm2/machine.hpp>
 

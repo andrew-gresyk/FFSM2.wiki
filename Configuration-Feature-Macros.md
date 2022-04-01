@@ -8,21 +8,31 @@
 
 1. Per-state debug info for Visual Studio .natvis
 
-        `FFSM2_ENABLE_DEBUG_STATE_TYPE`
+    ```cpp
+    #define FFSM2_ENABLE_DEBUG_STATE_TYPE
+    ```
 
 1. [Plans](../wiki/Advanced-Plans)
 
-        `FFSM2_ENABLE_PLANS`
+    ```cpp
+    #define FFSM2_ENABLE_PLANS`
+    ```
 
 1. [Serialization](../wiki/Advanced-Serialization)
 
-        `FFSM2_ENABLE_SERIALIZATION`
+    ```cpp
+    #define FFSM2_ENABLE_SERIALIZATION`
+    ```
 
 1. [Transition History](../wiki/Advanced-Transition-History)
 
-        `FFSM2_ENABLE_TRANSITION_HISTORY`
+    ```cpp
+    #define FFSM2_ENABLE_TRANSITION_HISTORY`
+    ```
 
 1. [Logging](../wiki/Basic-Logging)
 
-        `FFSM2_ENABLE_LOG_INTERFACE`
-        `FFSM2_ENABLE_VERBOSE_DEBUG_LOG`
+    ```cpp
+    #define FFSM2_ENABLE_LOG_INTERFACE`
+    #define FFSM2_ENABLE_VERBOSE_DEBUG_LOG`
+    ```

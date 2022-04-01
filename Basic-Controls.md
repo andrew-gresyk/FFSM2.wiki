@@ -1,6 +1,6 @@
 # Controls
 
-1. `Control` arguments are passed into all [state methods](../wiki/Basic-State-Methods) to provide a point through which a state can interact with the FSM instance, e.g. initiating transitions to other states or regions.
+1. `Control` arguments are passed into all [state methods](../wiki/Basic-State-Methods) to provide a point through which a state can interact with the FSM instance, e.g. initiating [transitions](../wiki/Basic-Transitions) to other states or regions.
 
 1. There are three controls (`PlanControl`, `FullControl` and `GuardControl`), each of which has move allowed functionality than the previous one.
 
@@ -9,7 +9,7 @@
 |Method|Description|
 |-|-|
 |`void State::enter(PlanControl&);`<br>`void State::reenter(PlanControl&);`<br>`void State::exit(PlanControl&);`|On activation<br>On re-activation<br>On deactivation|
-|`void State::update(FullControl&);`<br>`void State::react<TEvent>(FullControl&);`|Update active states<br>Let active state to react to event|
+|`void State::update(FullControl&);`<br>`void State::react<TEvent>(const TEvent&, FullControl&);`|Update active states<br>Let active state to react to event|
 |`void State::entryGuard(GuardControl&);`<br>`void State::exitGuard(GuardControl&);`|Entry guard<br>Exit guard|
 
 ## `PlanControl`
@@ -35,5 +35,5 @@
 
 |Method|Description|
 |-|-|
-| `const Transition&`<br>`const Transition&` | `const Transition& FullControl::currentTransitions() const;`<br>`const Transition& FullControl::pendingTransition() const;`|Query current transition<br>Query pending transition|
+|`const Transition& FullControl::currentTransitions() const;`<br>`const Transition& FullControl::pendingTransition() const;`|Query current transition<br>Query pending transition|
 |`void FullControl::cancelPendingTransition();`|Cancel pending transition|
