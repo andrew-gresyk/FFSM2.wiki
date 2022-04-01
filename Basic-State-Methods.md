@@ -15,7 +15,6 @@
 |Method|Description|
 |-|-|
 |`void State::enter(PlanControl&);`<br>`void State::reenter(PlanControl&);`<br>`void State::exit(PlanControl&);`|Activation,<br>reactivation,<br>deactivation (executed upon successful transition)|
-|`void State::update(FullControl&);`|Update active states|
-|`void State::react<TEvent>(const TEvent&, FullControl&);`|Let active state to react to event|
+|`void State::update(FullControl&);`<br>`void State::react<TEvent>(const TEvent&, FullControl&);`|Update active states<br>Let active state to react to event|
 |`void State::entryGuard(GuardControl&);`<br>`void State::exitGuard(GuardControl&);`|Guards, invoked before a transition is actualized|
 |`void State::planSucceeded(FullControl&);`<br>`void State::planFailed(FullControl&);`|[Plans](../wiki/Advanced-Plans) success / failure reactions for region|

@@ -2,11 +2,11 @@
 
 1. Context is a user-defined type, for sharing data between user scope, and state methods.
 
-	```cpp
-	struct Context {};
-	using Config = ffsm2::Config::ContextT<Context&>;
-	using M = ffsm2::MachineT<Config>;
-	```
+    ```cpp
+    struct Context {};
+    using Config = ffsm2::Config::ContextT<Context&>;
+    using M = ffsm2::MachineT<Config>;
+    ```
 
 ## Tests
 
@@ -16,9 +16,9 @@
 
 1. Set context type (can be a value, a reference or a pointer):
 
-	```cpp
-	using Config = ffsm2::Config
-						::ContextT<TContext>;
+    ```cpp
+    using Config = ffsm2::Config
+                        ::ContextT<TContext>;
 
     using M = ffsm2::MachineT<Config>;
     ```

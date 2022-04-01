@@ -7,17 +7,17 @@
 ```cpp
 class Actor {
 public:
-	using FsmHost = char[32]; // the size is hand-adjusted
+    using FsmHost = char[32]; // the size is hand-adjusted
 
-	struct Context { /* .. */ };
+    struct Context { /* .. */ };
 
 public:
-	Actor();
-	~Actor();
+    Actor();
+    ~Actor();
 
 private:
-	Context _context;
-	FsmHost _fsmHost;
+    Context _context;
+    FsmHost _fsmHost;
 };
 ```
 
@@ -52,13 +52,13 @@ namespace actor_fsm {
 }
 
 Actor::Actor() {
-	//ffsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> dummy;
-	static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost), "");
+    //ffsm2::StaticPrintConstT<sizeof(actor_fsm::FSM::Instance)> dummy;
+    static_assert(sizeof(actor_fsm::FSM::Instance) <= sizeof(FsmHost), "");
 
-	new (&_fsmHost) actor_fsm::FSM::Instance{_context};
+    new (&_fsmHost) actor_fsm::FSM::Instance{_context};
 }
 
 Actor::~Actor() {
-	actor_fsm::fsm(_fsmHost).~RC_();
+    actor_fsm::fsm(_fsmHost).~RC_();
 }
 ```
