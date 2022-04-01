@@ -2,13 +2,9 @@
 
 1. This API can be used for implementing iterative replication.
 
----
-
 ## Tests
 
 - [test_replication](../blob/master/test/test_replication.cpp)
-
----
 
 ## [Feature Macros](../wiki/Configuration-Feature-Macros)
 
@@ -19,10 +15,9 @@
     #include <ffsm2/machine.hpp>
     ```
 
----
-
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-| | | |
-| - | - | - |
-| ` const Transition&`<br>`bool` | `previousTransition() const;`<br>`replayTransition(const StateID);` | Access state data |
+|Method|Description|
+|-|-|
+|`const Transition& previousTransition() const`|Access state data|
+|`bool replayTransition(const StateID);`|Access state data|

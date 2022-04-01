@@ -6,34 +6,34 @@
 
 ## [State Methods](../wiki/Basic-State-Methods)
 
-| | | | |
-| - | - | - | - |
-| `void`<br>`void`<br>`void` | `State::enter`<br>`State::reenter`<br>`State::exit` | `(PlanControl&);`<br>`(PlanControl&);`<br>`(PlanControl&);` | On activation<br>On re-activation<br>On deactivation |
-| `void`<br>`void` | `State::update`<br>`State::react<TEvent>` | `(FullControl&);`<br>`(const TEvent&, FullControl&);` | Update active states<br>Let active state to react to event |
-| `void`<br>`void` | `State::entryGuard`<br>`State::exitGuard` | `(GuardControl&);`<br>`(GuardControl&);` | Entry guard<br>Exit guard |
+|Method|Description|
+|-|-|
+|`void State::enter(PlanControl&);`<br>`void State::reenter(PlanControl&);`<br>`void State::exit(PlanControl&);`|On activation<br>On re-activation<br>On deactivation|
+|`void State::update(FullControl&);`<br>`void State::react<TEvent>(FullControl&);`|Update active states<br>Let active state to react to event|
+|`void State::entryGuard(GuardControl&);`<br>`void State::exitGuard(GuardControl&);`|Entry guard<br>Exit guard|
 
 ## `PlanControl`
 
-| | | | | |
-| - | - | - | - | - |
-| `static` | `StateID` | `PlanControl::stateId<TState>();` | | Query ID for a state type |
-| <br>`const` | `Context&`<br>`Context&` | `PlanControl::context();`<br>`PlanControl::context()` | <br>`const;` | Access [context](../wiki/Basic-Context) |
-| <br>`const` | `Context&`<br>`Context&` | `PlanControl::_();`<br>`PlanControl::_()` | <br>`const;` | Alternative access [context](../wiki/Basic-Context) |
-| | `CPlan`<br>`Plan` | `PlanControl::plan()`<br>`PlanControl::plan();` | `const;`<br><br> | Access `const` [plan](../wiki/Advanced-Plans)<br>Access mutable [plan](../wiki/Advanced-Plans) |
-| `const` | `Transition&` | `PlanControl::request()` | `const;` | Query current transition request |
-| `const` | `Transition&` | `PlanControl::previousTransitions()` | `const;` | Access the [last processed transition](../wiki/Advanced-Transition-History) |
+|Method|Description|
+|-|-|
+|`static StateID PlanControl::stateId<TState>();`|Query ID for a state type|
+|`Context& PlanControl::context();`<br>`const Context& PlanControl::context() const;`|Access [context](../wiki/Basic-Context)|
+|`Context& PlanControl::_();`<br>`const Context& PlanControl::_() const;`|Alternative access [context](../wiki/Basic-Context) |
+|`CPlan PlanControl::plan() const;`<br>`Plan PlanControl::plan();`|Access `const` [plan](../wiki/Advanced-Plans)<br>Access mutable [plan](../wiki/Advanced-Plans)|
+|`const Transition& PlanControl::request() const;`|Query current transition request|
+| `const Transition& PlanControl::previousTransitions() const;`|Access the [last processed transition](../wiki/Advanced-Transition-History)|
 
 ## `FullControl` (includes everything from `PlanControl`)
 
-| | | |
-| - | - | - |
-| `void`<br>`void` | `FullControl::changeTo(const StateID);`<br>`FullControl::changeTo<TState>();` | Initiate a transition |
-| `void`<br>`void`<br>`void`<br>`void` | `FullControl::changeWith(const StateID, const Payload&);`<br>`FullControl::changeWith(const StateID, Payload&&);`<br>`FullControl::changeWith<TState>(const Payload&);`<br>`FullControl::changeWith<TState>(Payload&&);` | Initiate a transition with a [payload](../wiki/Advanced-Transition-Payloads) |
-| `void`<br>`void` | `FullControl::succeed();`<br>`FullControl::fail();` | Succeed or fail a [task](../wiki/Advanced-Plans) |
+|Method|Description|
+|-|-|
+|`void FullControl::changeTo(const StateID);`<br>`void FullControl::changeTo<TState>();`|Initiate a transition|
+|`void FullControl::changeWith(const StateID, const Payload&);`<br>`void FullControl::changeWith(const StateID, Payload&&);`<br>`void FullControl::changeWith<TState>(const Payload&);`<br>`void FullControl::changeWith<TState>(Payload&&);`|Initiate a transition with a [payload](../wiki/Advanced-Transition-Payloads)|
+|`void FullControl::succeed();`<br>`void FullControl::fail();`|Succeed or fail a [task](../wiki/Advanced-Plans)|
 
 ## `GuardControl` (includes everything from `FullControl`)
 
-| | | | |
-| - | - | - | - |
-| `const Transition&`<br>`const Transition&` | `FullControl::currentTransitions()`<br>`FullControl::pendingTransition()` | `const;`<br>`const;` | Query current transition<br>Query pending transition |
-| `void` | `FullControl::cancelPendingTransition();` | | Cancel pending transition |
+|Method|Description|
+|-|-|
+| `const Transition&`<br>`const Transition&` | `const Transition& FullControl::currentTransitions() const;`<br>`const Transition& FullControl::pendingTransition() const;`|Query current transition<br>Query pending transition|
+|`void FullControl::cancelPendingTransition();`|Cancel pending transition|

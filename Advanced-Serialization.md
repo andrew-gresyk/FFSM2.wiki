@@ -19,14 +19,14 @@
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-| | | |
-| - | - | - |
-| `void` | `Instance::save(SerialBuffer& buffer) const;` | Store instance state |
-| `void` | `Instance::load(const SerialBuffer& buffer);` | Restore instance state |
+|Method|Description|
+|-|-|
+|`void Instance::save(SerialBuffer& buffer) const;`|Store instance state|
+|`void Instance::load(const SerialBuffer& buffer);`|Restore instance state|
 
 ## `SerialBuffer`
 
-| | | | | |
-| - | - | - | - | - |
-| | `void` | `SerialBuffer::clear();` | | Clear buffer |
-| <br>`const` | `Data&`<br>`Data&` | `SerialBuffer::data();`<br>`SerialBuffer::data()` | <br>`const;` | Data access |
+|Method|Description|
+|-|-|
+|`void SerialBuffer::clear();`|Clear buffer|
+|`Data& SerialBuffer::data();`<br>`const Data& SerialBuffer::data() const;`|Data access|

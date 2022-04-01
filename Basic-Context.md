@@ -25,8 +25,8 @@
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-| | | | |
-| - | - | - | - |
-| | | `Instance(const Context&);` | Construct FSM instance with context |
-| <br>`const` | `Context&`<br>`Context&` | `Instance::context();`<br>`Instance::context() const;` | Access context |
-| | `void` | `Instance::setContext(const Context&);` | Assign context |
+|Method|Description|
+|-|-|
+|`Instance(const Context&);`|Construct FSM instance with context|
+|`Context& Instance::context();`<br>`const Context& Instance::context() const;`|Access context|
+|`void Instance::setContext(const Context&);`|Assign context|

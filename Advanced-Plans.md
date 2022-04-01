@@ -38,18 +38,18 @@
 
 ## [Control](../wiki/Basic-Controls) Methods
 
-| | | |
-| - | - | - |
-| `CPlan`<br>`Plan` | `PlanControl::plan() const;`<br>`PlanControl::plan();` | Access to constant plan<br>Access to mutable plan |
-| `void`<br>`void` | `FullControl::succeed();`<br>`FullControl::fail();` | Called when all plan tasks succeeded<br>Called when all plan tasks failed |
+|Method|Description|
+|-|-|
+|`CPlan PlanControl::plan() const;`<br>`Plan PlanControl::plan();`|`Access constant plan`<br>`Access mutable  plan`|
+|`void PlanControl::succeed();`<br>`void PlanControl::fail();`|`Called when all [Plans](../wiki/Advanced-Plans) tasks succeeded`<br>`Called when all plan tasks failed`|
 
 ## Plan Methods
 
-| | | |
-| - | - | - |
-| `operator` | `CPlan::bool() const;` | Check if plan isn't empty |
-| `CIterator`<br>`Iterator` | `CPlan::first() const;`<br>`Plan::first();` | Range-based `for` loop<br>iteration over plan tasks |
-| `void` | `Plan::clear();` | Clear plan |
-| `bool`<br>`bool`<br>`bool` | `Plan::change(const StateID, const StateID);`<br>`Plan::change<TOrigin>(const StateID);`<br>`Plan::change<TOrigin, TDestination>();` | Append a default transition<br>from origin to destination |
-| `bool`<br>`bool`<br>`bool` | `Plan::changeWith(const StateID, const StateID, const Payload&);`<br>`Plan::changeWith<TOrigin>(const StateID, const Payload&);`<br>`Plan::changeWith<TOrigin, TDestination>(const Payload&);` | Append a default transition<br>from origin to destination<br>with `const` [payload](../wiki/Advanced-Transition-Payloads) |
-| `bool`<br>`bool`<br>`bool` | `Plan::changeWith(const StateID, const StateID, Payload&&);`<br>`Plan::changeWith<TOrigin>(const StateID, Payload&&);`<br>`Plan::changeWith<TOrigin, TDestination>(Payload&&);` | Append a default transition<br>from origin to destination<br>with moved [payload](../wiki/Advanced-Transition-Payloads) |
+|Method|Description|
+|-|-|
+|`operator CPlan::bool() const;`|Check if plan isn't empty|
+|`CIterator CPlan::first() const;`<br>`Iterator Plan::first();`|Range-based `for` loop<br>iteration over plan tasks|
+|`void Plan::clear();`|Clear plan|
+|`bool Plan::change(const StateID, const StateID);`<br>`bool Plan::change<TOrigin>(const StateID);`<br>`bool Plan::change<TOrigin, TDestination>();`|Append a default transition<br>to the plan|
+|`bool Plan::changeWith(const StateID, const StateID, const Payload&);`<br>`bool Plan::changeWith<TOrigin>(const StateID, const Payload&);`<br>`bool Plan::changeWith<TOrigin, TDestination>(const Payload&);`|Append a default transition<br>with `const` [payload](../wiki/Advanced-Transition-Payloads)|
+|`bool Plan::changeWith(const StateID, const StateID, Payload&&);`<br>`bool Plan::changeWith<TOrigin>(const StateID, Payload&&);`<br>`bool Plan::changeWith<TOrigin, TDestination>(Payload&&);`|Append a default transition<br>with moved [payload](../wiki/Advanced-Transition-Payloads)|

@@ -19,7 +19,7 @@
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-|  |  |
-| - | - |
-| `void Instance::enter();` | Activate instance |
-| `void Instance::exit();` | Deactivate instance |
+|Method|Description|
+|-|-|
+|`void Instance::enter();`|Activate instance|
+|`void Instance::exit();`|Deactivate instance|

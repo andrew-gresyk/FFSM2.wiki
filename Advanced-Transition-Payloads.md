@@ -24,7 +24,7 @@
 
 ## Instance and `FullControl` / `GuardControl` methods
 
-| | | |
-| - | - | - |
-| `void`<br>`void` | `Plan::changeWith(const StateID, const Payload&);`<br>`Plan::changeWith<TOrigin>(const Payload&);` | Default transition<br>with `const` [payload](../wiki/Advanced-Transition-Payloads) |
-| `void`<br>`void` | `Plan::changeWith(const StateID, Payload&&);`<br>`Plan::changeWith<TOrigin>(Payload&&);` | Default transition<br>with moved [payload](../wiki/Advanced-Transition-Payloads) |
+|Method|Description|
+|-|-|
+|`void Plan::changeWith(const StateID, const Payload&);`<br>`void Plan::changeWith<TOrigin>(const Payload&);`|Default transition<br>with `const` [payload](../wiki/Advanced-Transition-Payloads)|
+|`void Plan::changeWith(const StateID, Payload&&);`<br>`void Plan::changeWith<TOrigin>(Payload&&);`|Default transition<br>with moved [payload](../wiki/Advanced-Transition-Payloads)|

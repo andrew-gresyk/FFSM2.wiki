@@ -8,6 +8,6 @@
 
 ## [Instance Methods](../wiki/Basic-Instance-Methods)
 
-| | | | | |
-| - | - | - | - | - |
-| <br>`const` | `TState&`<br>`TState&` | `Instance::access<TState>();`<br>`Instance::access<TState>()` | <br>`const;` | Access state data |
+|Method|Description|
+|-|-|
+|`TState& Instance::access<TState>();`<br>`const TState&Instance::access<TState>() const;`|Access state data|
