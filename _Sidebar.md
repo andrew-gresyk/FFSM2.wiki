@@ -19,10 +19,10 @@
 
 ## Advanced Features
 
-- [State Access](../wiki/Advanced-State-Access)
 - [Manual Activation](../wiki/Advanced-Manual-Activation)
 - [Transition Payloads](../wiki/Advanced-Transition-Payloads)
 - [Plans](../wiki/Advanced-Plans)
+- [State Access](../wiki/Advanced-State-Access)
 - [Serialization](../wiki/Advanced-Serialization)
 - [Transition History](../wiki/Advanced-Transition-History)
 
